@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tilia Plus Güzellik Salonu | Mecidiyeköy Medikal Cilt Bakımı</title>
+    <meta name="description" content="Mecidiyeköy'de lüks medikal cilt bakımı, lazer epilasyon ve estetik hizmetleri. Tilia Plus Güzellik Salonu ile cildinize profesyonel dokunuş.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper CSS (For Testimonials) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            rosegold: '#B76E79',
+                            lightrosegold: '#D4A5A5',
+                            softpink: '#FDF7F7',
+                            lightbeige: '#F5F5F0',
+                            dark: '#2C2A29',
+                            gray: '#6B7280'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(183, 110, 121, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Overlay */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(44, 42, 41, 0.8), rgba(44, 42, 41, 0.3));
+        }
+
+        /* Lightbox styling */
+        #lightbox {
+            backdrop-filter: blur(5px);
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Custom Swiper pagination color */
+        .swiper-pagination-bullet-active {
+            background-color: #B76E79 !important;
+        }
+
+        /* Form Input styling */
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid #E5E7EB;
+            background-color: #FDF7F7;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        .input-field:focus {
+            border-color: #B76E79;
+            box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-brand-softpink text-brand-dark overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl md:text-3xl font-serif font-bold text-white transition-colors duration-300" id="logo-text">
+                Tilia Plus
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#hizmetler" class="text-white hover:text-brand-lightrosegold transition-colors font-medium nav-link">Hizmetlerimiz</a>
+                <a href="#neden-biz" class="text-white hover:text-brand-lightrosegold transition-colors font-medium nav-link">Neden Biz?</a>
+                <a href="#galeri" class="text-white hover:text-brand-lightrosegold transition-colors font-medium nav-link">Galeri</a>
+                <a href="#yorumlar" class="text-white hover:text-brand-lightrosegold transition-colors font-medium nav-link">Yorumlar</a>
+                <a href="#randevu" class="bg-brand-rosegold text-white px-6 py-2.5 rounded-full hover:bg-opacity-90 transition-all transform hover:-translate-y-0.5 shadow-lg font-medium">Randevu Al</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl flex-col py-4 px-6 space-y-4 rounded-b-2xl">
+            <a href="#hizmetler" class="text-brand-dark hover:text-brand-rosegold font-medium block">Hizmetlerimiz</a>
+            <a href="#neden-biz" class="text-brand-dark hover:text-brand-rosegold font-medium block">Neden Biz?</a>
+            <a href="#galeri" class="text-brand-dark hover:text-brand-rosegold font-medium block">Galeri</a>
+            <a href="#yorumlar" class="text-brand-dark hover:text-brand-rosegold font-medium block">Yorumlar</a>
+            <a href="#randevu" class="bg-brand-rosegold text-white px-6 py-3 rounded-full text-center hover:bg-opacity-90 block font-medium">Randevu Al</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center min-h-[600px]">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Beauty Clinic" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16 reveal">
+            <span class="block text-brand-lightrosegold uppercase tracking-[0.2em] text-sm md:text-base mb-4 font-semibold">Tilia Plus Güzellik Salonu</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight">
+                Cildiniz İçin <br/><span class="text-brand-lightrosegold italic">Profesyonel Bakım</span>
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl mb-10 font-light max-w-2xl mx-auto">
+                Mecidiyeköy'ün kalbinde, uzman kadromuz ve son teknoloji medikal cihazlarımızla kusursuz güzelliğinizi ortaya çıkarıyoruz.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#randevu" class="w-full sm:w-auto bg-brand-rosegold text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-white hover:text-brand-rosegold transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    Hemen Randevu Al
+                </a>
+                <a href="https://wa.me/905375950545" target="_blank" class="w-full sm:w-auto bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-white hover:text-brand-dark transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-xl"></i> WhatsApp İletişim
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="hizmetler" class="py-24 bg-brand-lightbeige">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-rosegold font-semibold tracking-wider uppercase text-sm">Uzmanlık Alanlarımız</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mt-2 mb-4">Ayrıcalıklı Hizmetlerimiz</h2>
+                <div class="w-24 h-1 bg-brand-rosegold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 group reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Medikal Cilt Bakımı" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-brand-rosegold opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-semibold mb-3 text-brand-dark">Medikal Cilt Bakımı</h3>
+                        <p class="text-brand-gray text-sm leading-relaxed mb-6">Cildinizin ihtiyacı olan derinlemesine temizlik, nem ve onarımı profesyonel ürünler ve uzman ellerle sağlıyoruz.</p>
+                        <a href="#randevu" class="text-brand-rosegold font-semibold flex items-center gap-2 hover:gap-3 transition-all">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 group reveal" style="transition-delay: 100ms;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coldpen ARC" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-semibold mb-3 text-brand-dark">Coldpen ARC</h3>
+                        <p class="text-brand-gray text-sm leading-relaxed mb-6">Leke, akne izi ve kırışıklık tedavisinde soğuk plazma teknolojisi ile cildinizi yenileyin ve gençleştirin.</p>
+                        <a href="#randevu" class="text-brand-rosegold font-semibold flex items-center gap-2 hover:gap-3 transition-all">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 group reveal" style="transition-delay: 200ms;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534655882117-f9eff36a1574?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lazer Epilasyon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-semibold mb-3 text-brand-dark">Lazer Epilasyon</h3>
+                        <p class="text-brand-gray text-sm leading-relaxed mb-6">Son teknoloji cihazlarımızla, tüm cilt tiplerine uygun, acısız, güvenli ve kalıcı sonuçlar sunuyoruz.</p>
+                        <a href="#randevu" class="text-brand-rosegold font-semibold flex items-center gap-2 hover:gap-3 transition-all">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 group reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hydrafacial" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-semibold mb-3 text-brand-dark">Hydrafacial</h3>
+                        <p class="text-brand-gray text-sm leading-relaxed mb-6">Cildinizi vakumla temizleyen, peeling yapan ve antioksidanlarla besleyen mucizevi Amerikan cilt bakımı.</p>
+                        <a href="#randevu" class="text-brand-rosegold font-semibold flex items-center gap-2 hover:gap-3 transition-all">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 group reveal" style="transition-delay: 100ms;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1587775514101-789da891b016?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kirpik Lifting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-semibold mb-3 text-brand-dark">Kirpik Lifting & Kaş Laminasyonu</h3>
+                        <p class="text-brand-gray text-sm leading-relaxed mb-6">Kendi kirpiklerinizi kökten uca kıvırarak daha uzun, dolgun ve çarpıcı bakışlara sahip olun.</p>
+                        <a href="#randevu" class="text-brand-rosegold font-semibold flex items-center gap-2 hover:gap-3 transition-all">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 group reveal" style="transition-delay: 200ms;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544161515-4abfbcece6b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="G5 Masajı" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-semibold mb-3 text-brand-dark">G5 Masajı & Bölgesel İncelme</h3>
+                        <p class="text-brand-gray text-sm leading-relaxed mb-6">Ritmik masaj aleti ile selülit görünümünü azaltın, kan dolaşımını hızlandırın ve vücudunuzu şekillendirin.</p>
+                        <a href="#randevu" class="text-brand-rosegold font-semibold flex items-center gap-2 hover:gap-3 transition-all">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="neden-biz" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Image side -->
+                <div class="w-full lg:w-1/2 relative reveal">
+                    <div class="relative rounded-[2rem] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560624052-449f5ddf0c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Güzellik Uzmanı" class="w-full h-[600px] object-cover rounded-[2rem] z-10 relative">
+                        <!-- Decorative element -->
+                        <div class="absolute -bottom-6 -right-6 w-full h-full border-4 border-brand-lightrosegold rounded-[2rem] -z-10 hidden md:block"></div>
+                    </div>
+                    <!-- Experience Badge -->
+                    <div class="absolute top-10 -left-6 bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4 z-20">
+                        <div class="bg-brand-softpink p-4 rounded-full text-brand-rosegold">
+                            <i class="fas fa-award text-3xl"></i>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-bold text-brand-dark">10+</span>
+                            <span class="text-sm text-brand-gray font-medium">Yıllık Deneyim</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text side -->
+                <div class="w-full lg:w-1/2 reveal">
+                    <span class="text-brand-rosegold font-semibold tracking-wider uppercase text-sm">Neden Tilia Plus?</span>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mt-2 mb-6">Güzelliğiniz Bize Emanet</h2>
+                    <p class="text-brand-gray text-lg mb-10 leading-relaxed">
+                        Mecidiyeköy'deki kliniğimizde, misafirlerimize en iyi hizmeti sunmak için sürekli yenileniyor ve dünya standartlarında uygulamalar gerçekleştiriyoruz. Sağlığınız ve güzelliğiniz bizim önceliğimiz.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <!-- Feature 1 -->
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-softpink w-14 h-14 rounded-full flex items-center justify-center text-brand-rosegold flex-shrink-0">
+                                <i class="fas fa-user-md text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-serif font-semibold text-brand-dark mb-2">Uzman Estetisyenler</h4>
+                                <p class="text-sm text-brand-gray">Alanında eğitimli, sertifikalı ve tecrübeli uzman kadromuz ile güvenli ellerdesiniz.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-softpink w-14 h-14 rounded-full flex items-center justify-center text-brand-rosegold flex-shrink-0">
+                                <i class="fas fa-microscope text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-serif font-semibold text-brand-dark mb-2">Son Teknoloji</h4>
+                                <p class="text-sm text-brand-gray">FDA onaylı ve en güncel teknolojiye sahip medikal cihazlarla maksimum etki.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-softpink w-14 h-14 rounded-full flex items-center justify-center text-brand-rosegold flex-shrink-0">
+                                <i class="fas fa-sparkles text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-serif font-semibold text-brand-dark mb-2">Hijyenik Ortam</h4>
+                                <p class="text-sm text-brand-gray">Sterilizasyon kurallarına titizlikle uyulan, tertemiz ve konforlu klinik ortamı.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 4 -->
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-softpink w-14 h-14 rounded-full flex items-center justify-center text-brand-rosegold flex-shrink-0">
+                                <i class="fas fa-heart text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-serif font-semibold text-brand-dark mb-2">Kişiye Özel İlgi</h4>
+                                <p class="text-sm text-brand-gray">Sadece size özel oluşturulmuş protokoller ile beklentilerinizi karşılıyoruz.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before / After Gallery -->
+    <section id="galeri" class="py-24 bg-brand-lightbeige">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-rosegold font-semibold tracking-wider uppercase text-sm">Göz Kamaştıran Sonuçlar</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mt-2 mb-4">Galeri (Öncesi / Sonrası)</h2>
+                <div class="w-24 h-1 bg-brand-rosegold mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Instagram style grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 reveal">
+                <!-- Images - using unsplash for demonstration -->
+                <div class="aspect-square overflow-hidden rounded-xl relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1512496015851-a1fbbfc69a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a1fbbfc69a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cilt Bakımı" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fas fa-expand text-white text-3xl drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1615396899839-c99c14188f00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1615396899839-c99c14188f00?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Estetik" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fas fa-expand text-white text-3xl drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bakım" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fas fa-expand text-white text-3xl drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl relative group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1590439471364-192aa70c0b53?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Masaj" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fas fa-expand text-white text-3xl drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl relative group cursor-pointer hidden md:block" onclick="openLightbox('https://images.unsplash.com/photo-1570174005160-b96ab3f34d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1570174005160-b96ab3f34d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Yüz" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fas fa-expand text-white text-3xl drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl relative group cursor-pointer hidden md:block" onclick="openLightbox('https://images.unsplash.com/photo-1600334129128-6850558b5fa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1600334129128-6850558b5fa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sonuç" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fas fa-expand text-white text-3xl drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl relative group cursor-pointer hidden lg:block" onclick="openLightbox('https://images.unsplash.com/photo-1519415943484-9fa1873496d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Güzellik" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fas fa-expand text-white text-3xl drop-shadow-lg"></i>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl relative group cursor-pointer hidden lg:block" onclick="openLightbox('https://images.unsplash.com/photo-1596755389378-c31d21fd1273?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Klinik" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fas fa-expand text-white text-3xl drop-shadow-lg"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="https://instagram.com" target="_blank" class="inline-flex items-center gap-2 text-brand-dark font-medium hover:text-brand-rosegold transition-colors">
+                    <i class="fab fa-instagram text-xl"></i> Daha fazlası için Instagram'da takip edin
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal (Fixed structure) -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black bg-opacity-90 hidden items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 md:top-10 md:right-10 text-white hover:text-brand-rosegold text-5xl transition-colors focus:outline-none z-[101]">
+            &times;
+        </button>
+        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl relative z-[100] object-contain" alt="Büyük Görsel">
+    </div>
+
+    <!-- Testimonials Section -->
+    <section id="yorumlar" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mb-4">Mutlu Müşterilerimiz</h2>
+                <div class="w-24 h-1 bg-brand-rosegold mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Swiper Container -->
+            <div class="swiper mySwiper pb-12 reveal">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-brand-softpink p-8 rounded-3xl h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-yellow-400 mb-4 text-sm">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-brand-gray italic mb-6">"Hydrafacial işlemi için gittim, personelin ilgisi ve merkezin hijyeni harikaydı. Cildimdeki o parlaklık ve temizlik hissi inanılmaz. Mecidiyeköy'de tek adresim oldu."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-lightrosegold pt-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-rosegold font-bold font-serif text-xl">A</div>
+                                <div>
+                                    <h5 class="font-bold text-brand-dark">Ayşe Yılmaz</h5>
+                                    <span class="text-xs text-brand-gray">Hydrafacial Müşterisi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-brand-softpink p-8 rounded-3xl h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-yellow-400 mb-4 text-sm">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-brand-gray italic mb-6">"Lazer epilasyon seanslarım mükemmel geçiyor. Cihazları gerçekten çok yeni ve hiç acı hissetmiyorum. Uzman estetisyen hanıma çok teşekkür ederim, işinde çok titiz."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-lightrosegold pt-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-rosegold font-bold font-serif text-xl">B</div>
+                                <div>
+                                    <h5 class="font-bold text-brand-dark">Buse Demir</h5>
+                                    <span class="text-xs text-brand-gray">Lazer Epilasyon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-brand-softpink p-8 rounded-3xl h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-yellow-400 mb-4 text-sm">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-brand-gray italic mb-6">"Coldpen Arc işlemi sonrası cildimdeki değişime ben bile inanamadım. Lekelerimde inanılmaz azalma var. Lüks ve profesyonel bir ortam arayanlara kesinlikle tavsiye ederim."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-lightrosegold pt-4">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-rosegold font-bold font-serif text-xl">Z</div>
+                                <div>
+                                    <h5 class="font-bold text-brand-dark">Zeynep K.</h5>
+                                    <span class="text-xs text-brand-gray">Medikal Cilt Bakımı</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment & Location Section -->
+    <section id="randevu" class="py-24 bg-brand-softpink relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="bg-white rounded-[2rem] shadow-2xl overflow-hidden flex flex-col lg:flex-row reveal">
+                
+                <!-- Appointment Form -->
+                <div class="w-full lg:w-1/2 p-8 md:p-12 lg:p-16">
+                    <h2 class="text-3xl font-serif font-bold text-brand-dark mb-2">Randevu Alın</h2>
+                    
+                    <!-- Added Prominent Phone Number Here -->
+                    <p class="text-brand-gray mb-4">Size en kısa sürede dönüş yaparak randevunuzu onaylayacağız. Dilerseniz bizi doğrudan arayabilirsiniz:</p>
+                    <a href="tel:+905375950545" class="inline-flex items-center gap-3 text-2xl font-bold text-brand-rosegold hover:text-brand-dark transition-colors mb-8 bg-brand-softpink px-4 py-2 rounded-xl">
+                        <i class="fas fa-phone-alt"></i> +90 537 595 05 45
+                    </a>
+                    
+                    <form id="appointmentForm" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-brand-dark mb-1">Adınız Soyadınız *</label>
+                                <input type="text" id="formName" required class="input-field" placeholder="Örn: Ayşe Yılmaz">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-brand-dark mb-1">Telefon Numaranız *</label>
+                                <input type="tel" id="formPhone" required class="input-field" placeholder="05XX XXX XX XX">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-brand-dark mb-1">İlgilendiğiniz Hizmet *</label>
+                            <select id="formService" required class="input-field text-brand-dark">
+                                <option value="" disabled selected>Hizmet Seçiniz</option>
+                                <option value="Medikal Cilt Bakımı">Medikal Cilt Bakımı</option>
+                                <option value="Coldpen ARC">Coldpen ARC</option>
+                                <option value="Lazer Epilasyon">Lazer Epilasyon</option>
+                                <option value="Hydrafacial">Hydrafacial</option>
+                                <option value="Kirpik Lifting">Kirpik Lifting</option>
+                                <option value="G5 Masajı">G5 Masajı</option>
+                                <option value="Diğer / Danışma">Diğer / Sadece Danışmak İstiyorum</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-brand-dark mb-1">Tercih Edilen Tarih</label>
+                            <input type="date" id="formDate" class="input-field">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-brand-dark mb-1">Mesajınız (Opsiyonel)</label>
+                            <textarea id="formMessage" rows="3" class="input-field resize-none" placeholder="Eklemek istedikleriniz..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-rosegold text-white font-semibold py-4 rounded-xl hover:bg-opacity-90 transition-all flex justify-center items-center gap-2 mt-4 shadow-lg">
+                            <i class="fab fa-whatsapp text-xl"></i> WhatsApp ile Gönder
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Map & Contact Info -->
+                <div class="w-full lg:w-1/2 bg-brand-lightbeige relative min-h-[400px]">
+                    <!-- Embed Google Maps -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.7077695328224!2d28.9950!3d41.0655!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab6f555555555%3A0x1234567890abcdef!2sMecidiyek%C3%B6y%2C%20%C5%9Ei%C5%9Fli%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1620000000000!5m2!1str!2str" 
+                        class="absolute inset-0 w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    
+                    <!-- Floating Info Card on Map -->
+                    <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-white">
+                        <h4 class="font-serif font-bold text-lg mb-4 text-brand-dark">İletişim Bilgileri</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-map-marker-alt text-brand-rosegold mt-1"></i>
+                                <p class="text-brand-gray">Fulya Mah. Garaj Sokak,<br>Andsoy Apartmanı No:4 Kat:5 Daire:9<br>Şişli / Mecidiyeköy, İstanbul</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-phone text-brand-rosegold"></i>
+                                <a href="tel:+905375950545" class="text-brand-gray hover:text-brand-rosegold font-medium transition-colors">+90 537 595 05 45</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <h3 class="text-3xl font-serif font-bold mb-6">Tilia Plus</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Mecidiyeköy'de lüks estetik ve güzellik anlayışını profesyonel dokunuşlarla birleştiren referans kliniğiniz.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-rosegold transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/905375950545" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-rosegold transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hızlı Linkler -->
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-6 text-brand-lightrosegold">Hızlı Menü</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#hizmetler" class="hover:text-white transition-colors">Hizmetlerimiz</a></li>
+                        <li><a href="#neden-biz" class="hover:text-white transition-colors">Hakkımızda</a></li>
+                        <li><a href="#galeri" class="hover:text-white transition-colors">Galeri</a></li>
+                        <li><a href="#yorumlar" class="hover:text-white transition-colors">Müşteri Yorumları</a></li>
+                    </ul>
+                </div>
+
+                <!-- Çalışma Saatleri -->
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-6 text-brand-lightrosegold">Çalışma Saatleri</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex justify-between border-b border-gray-700 pb-2">
+                            <span>Pazartesi - Cuma</span>
+                            <span>09:00 - 19:30</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-700 pb-2">
+                            <span>Cumartesi</span>
+                            <span>10:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between pt-1">
+                            <span>Pazar</span>
+                            <span class="text-brand-rosegold">Kapalı</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- İletişim -->
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-6 text-brand-lightrosegold">İletişim</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-brand-rosegold"></i>
+                            <span>Fulya Mah. Garaj Sok. Andsoy Apt.<br>No:4 K:5 D:9 Mecidiyeköy/Şişli</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-brand-rosegold"></i>
+                            <span>+90 537 595 05 45</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-brand-rosegold"></i>
+                            <span>info@tiliaplus.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2024 Tilia Plus Güzellik Salonu. Tüm Hakları Saklıdır.</p>
+                <p class="mt-2 md:mt-0">Tasarım & Altyapı Profesyonel Çözüm</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/905375950545" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] hover:scale-110 transition-transform duration-300">
+        <i class="fab fa-whatsapp"></i>
+        <!-- Ping animation -->
+        <span class="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-30 animate-ping -z-10"></span>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+            });
+        });
+
+        // 2. Sticky Navbar & Scroll Styling
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-brand-dark');
+                mobileBtn.classList.remove('text-white');
+                mobileBtn.classList.add('text-brand-dark');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-brand-dark');
+                });
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+                logoText.classList.add('text-white');
+                logoText.classList.remove('text-brand-dark');
+                mobileBtn.classList.add('text-white');
+                mobileBtn.classList.remove('text-brand-dark');
+                navLinks.forEach(link => {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-brand-dark');
+                });
+            }
+        });
+
+        // 3. Scroll Reveal Animation using Intersection Observer
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // trigger on load
+
+        // 4. Lightbox functionality (Fixed)
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imgSrc;
+            
+            // Tailwind'de 'hidden' ve 'flex' çakışmasını engellemek için JS üzerinden yönetiyoruz
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // prevent scrolling
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = 'auto'; // restore scrolling
+        }
+
+        // Close lightbox on clicking outside image
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if(e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // 5. Initialize Swiper for Testimonials
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            },
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            }
+        });
+
+        // 6. WhatsApp Form Submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('formName').value;
+            const phone = document.getElementById('formPhone').value;
+            const service = document.getElementById('formService').value;
+            const date = document.getElementById('formDate').value;
+            const message = document.getElementById('formMessage').value;
+
+            // Target Phone Number
+            const targetPhone = "905375950545";
+            
+            // Construct the message
+            let text = `Merhaba Tilia Plus! Web sitenizden randevu/bilgi talebi oluşturuyorum.\n\n`;
+            text += `*Ad Soyad:* ${name}\n`;
+            text += `*Telefon:* ${phone}\n`;
+            text += `*İlgilenilen Hizmet:* ${service}\n`;
+            if(date) text += `*Tercih Edilen Tarih:* ${date}\n`;
+            if(message) text += `*Mesaj:* ${message}\n`;
+
+            // Encode and open WhatsApp
+            const encodedText = encodeURIComponent(text);
+            const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodedText}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
